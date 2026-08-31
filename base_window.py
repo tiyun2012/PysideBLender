@@ -2,11 +2,6 @@ from PySide6 import QtWidgets, QtCore
 
 
 class BlenderToolWindow(QtWidgets.QWidget):
-    """
-    Base class for Blender PySide6 tools.
-
-    This class contains no Win32 logic.
-    """
 
     def __init__(
         self,
@@ -20,7 +15,6 @@ class BlenderToolWindow(QtWidgets.QWidget):
         self.setWindowTitle(title)
         self.resize(width, height)
 
-        # Actually destroy the QWidget when the user closes it.
         self.setAttribute(
             QtCore.Qt.WidgetAttribute.WA_DeleteOnClose,
             True,

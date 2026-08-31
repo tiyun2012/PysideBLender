@@ -18,12 +18,12 @@ class AnimationTool(BlenderToolWindow):
         super().__init__(
             title="Animation Tool",
             width=300,
-            height=180,
+            height=160,
         )
 
-        self.build_ui()
+        self._build_ui()
 
-    def build_ui(self):
+    def _build_ui(self):
 
         layout = QtWidgets.QVBoxLayout(self)
 
@@ -33,41 +33,37 @@ class AnimationTool(BlenderToolWindow):
             )
         )
 
-        self.btn_bake = (
+        self.bake_button = (
             QtWidgets.QPushButton(
                 "Bake Keyframes"
             )
         )
 
         layout.addWidget(
-            self.btn_bake
+            self.bake_button
         )
 
-        layout.addStretch()
-
-        self.btn_bake.clicked.connect(
-            self.on_bake_clicked
+        self.bake_button.clicked.connect(
+            self._on_bake
         )
 
-    def on_bake_clicked(self):
+    def _on_bake(self):
 
         obj = bpy.context.active_object
 
         if not obj:
-
             QtWidgets.QMessageBox.warning(
                 self,
                 "Animation Tool",
-                "No object selected!",
+                "No object selected.",
             )
-
             return
 
         print(
-            f"Executing logic on: {obj.name}"
+            f"Processing: {obj.name}"
         )
 
-        self.btn_bake.setText(
+        self.bake_button.setText(
             f"Processed: {obj.name}"
         )
 
